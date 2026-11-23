@@ -13,8 +13,7 @@ defmodule GiocciPico.MixProject do
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       atomvm: [
-        start: GiocciPico.Sample.Test,
-        flash_offset: 0x290000
+        start: GiocciPico.Sample.Test
       ],
       aliases: [
         # Without --no-start, running mix test from the umbrella root starts all

@@ -2,83 +2,86 @@
 
 GiocciPico is an Elixir library for interacting with the GiocciPlatform. It allows you to save Elixir modules to remote engines and execute their functions across the network.
 
-## Giocci との違い
+## Differences from Giocci
 
-[Giocci](https://github.com/biyooon-ex/giocci_platform/blob/main/apps/giocci/README.md) が UNIX 上で動作するのに対し、
-GiocciPico は [ZenohexPico](https://github.com/biyooon-ex/zenohex_pico) を利用し、
-AtomVM 上で GiocciPlatform のクライアントとして動作します。
+While [Giocci](https://github.com/biyooon-ex/giocci_platform/blob/main/apps/giocci/README.md)
+uses [Zenohex](https://github.com/biyooon-ex/zenohex) and runs on UNIX,
+GiocciPico uses [ZenohexPico](https://github.com/biyooon-ex/zenohex_pico)
+and runs on AtomVM as a GiocciPlatform client.
 
-GiocciPico はクライアントの登録、モジュールの保存、関数の同期実行をサポートしています。
-一方、Giocci の以下の関数には対応していません。
+GiocciPico supports client registration, module saving, and synchronous function execution.
+However, it does not support the following Giocci function:
 
-- `exec_func_async/4`（非同期実行）
+- `exec_func_async/4` (asynchronous execution)
 
 ## Usage
 
-GiocciPico は ZenohexPico を利用するため zenoh-pico を組み込んだ AtomVM が必要です。
-以下の手順で、アプリケーションと対象デバイスに対応する AtomVM を用意します。
+Because GiocciPico uses ZenohexPico, it requires AtomVM with zenoh-pico built in.
+Follow these steps to prepare the application and an AtomVM build for your target device:
 
-1. AtomVM 用の Elixir プロジェクトを作成し、アプリケーションを実装する
-2. zenoh-pico を組み込んだ AtomVM をデバイスに書き込む
-3. アプリケーションをデバイスに書き込む
+1. Create an Elixir project for AtomVM and implement the application.
+2. Flash AtomVM with zenoh-pico built in to the device.
+3. Flash the application to the device.
 
-### AtomVM 用の Elixir プロジェクトの作成と実装
+### Create an Elixir project for AtomVM and implement the application
 
-GiocciPico の利用例を具体的に示すために我々は
-[GiocciPicoExample](https://github.com/biyooon-ex/giocci_pico_example) リポジトリを用意しています。
+We provide the [GiocciPicoExample](https://github.com/biyooon-ex/giocci_pico_example)
+repository as a concrete example of how to use GiocciPico.
 
-GiocciPicoExampleリポジトリでは、
-Wi-Fi と zenohd への接続、GiocciPico の起動、クライアント登録、
-モジュールの保存、関数の実行を行っています。
-プロジェクトの実装の参考になれば嬉しいです。
+GiocciPicoExample connects to Wi-Fi and zenohd, starts GiocciPico, registers a client,
+saves a module, and executes functions. We hope it helps you implement your project.
 
-注意：AtomVM で使用できる Elixir の機能には制限があります。その理由は AtomVM は BEAM と異なり小さなデバイスで動作できるように Atom な実装になっているためです。
-たとえば、`String` モジュールはサポートされていません。アプリケーションの実装時はこれらの制限に注意してください。詳細は [AtomVM のリポジトリ](https://github.com/atomvm/AtomVM) を参照してください。
+> [!NOTE]
+> The Elixir features available on AtomVM are limited because, unlike BEAM,
+> AtomVM has a lightweight implementation designed to run on small devices.
+> For example, the `String` module is not supported. Keep these limitations in mind
+> when implementing your application. For details, see the
+> [AtomVM repository](https://github.com/atomvm/AtomVM).
 
-`apps/giocci_pico` 自体は `avm_esp32` をデフォルトターゲットに設定していますが、
-依存関係として利用する場合は、その設定は利用側のプロジェクトには引き継がれません。
-利用側のプロジェクトでデフォルトターゲットを `avm_esp32` に設定していない場合は、
-依存関係を取得する前に以下を実行し、以降の Mix コマンドでも同じ設定を使用してください。
+`apps/giocci_pico` itself sets `avm_esp32` as its default target, but this setting
+is not inherited by a project that uses it as a dependency. If your project does
+not set `avm_esp32` as the default target, run the following command before
+fetching dependencies and use the same setting for subsequent Mix commands:
 
 ```sh
 export MIX_TARGET=avm_esp32
 ```
 
-### zenoh-pico を組み込んだ AtomVM の書き込み
+### Flash AtomVM with zenoh-pico built in
 
-作成したプロジェクトで依存関係を取得した後、`mix.lock` で GiocciPico が利用する ZenohexPico のバージョンを確認し、
-対応する [ZenohexPico のリリース](https://github.com/biyooon-ex/zenohex_pico/releases) から
-対象デバイス向けの ZIP ファイルをダウンロードしてください。
+After fetching the dependencies for your project, check the ZenohexPico version
+used by GiocciPico in `mix.lock` and download the ZIP file for your target device
+from the matching [ZenohexPico release](https://github.com/biyooon-ex/zenohex_pico/releases).
 
-現在、ESP32-S3 向けの ZIP を公開しており、M5Stack CoreS3 で動作を確認しています。
+We currently provide a ZIP file for ESP32-S3 and have verified it works on M5Stack CoreS3.
 
-ZIP ファイルを展開し、展開先に含まれる README に従って AtomVM をデバイスに書き込んでください。
-展開先（※1）は、以降の手順でも使用します。
+Extract the ZIP file and follow the README in the extracted directory to flash
+AtomVM to the device. You will also use the extracted directory in the following steps.
 
-### アプリケーションの書き込み
+### Flash the application
 
-展開先（※1）に含まれる `avm_deps` を、AtomVM 用の Elixir プロジェクトのルートディレクトリにコピーしてください。
-既存の `avm_deps` がある場合は、必要なファイルをバックアップしてから、
-展開先の AtomVM に対応する `avm_deps` に置き換えてください。
+Copy `avm_deps` from the extracted directory to the root directory of your Elixir
+project for AtomVM. If an `avm_deps` directory already exists, back up any files
+you need before replacing it with the `avm_deps` that corresponds to the extracted AtomVM.
 
-次に、ESP32 の場合はプロジェクトのルートディレクトリで以下のコマンドを実行し、
-アプリケーションをパックしてデバイスに書き込みます。
-`/dev/your.usbserial` はデバイスに対応するシリアルポートに置き換えてください。
+Next, for ESP32, run the following commands in the project root directory to pack
+the application and flash it to the device. Replace `/dev/your.usbserial` with
+the serial port for your device.
 
 ```sh
 mix atomvm.packbeam
 mix atomvm.esp32.flash --port /dev/your.usbserial --baud 921600
 ```
 
-Mix タスクの詳細は [ExAtomVM](https://github.com/atomvm/exatomvm) を参照してください。
+For details on the Mix tasks, see [ExAtomVM](https://github.com/atomvm/exatomvm).
 
-書き込みを繰り返す場合は、プロジェクトの `mix.exs` の `project/0` に
-以下のようなエイリアスを追加すると便利です。
+If you flash repeatedly, it may be convenient to add an alias like the following
+to `project/0` in your project's `mix.exs`:
 
 ```elixir
 def project do
   [
-    # 他の設定
+    # Other settings
     aliases: [
       flash: [
         "atomvm.packbeam",
@@ -89,6 +92,6 @@ def project do
 end
 ```
 
-ポートを設定した後、`mix flash` でパックと書き込みを実行できます。
+After setting the port, you can run `mix flash` to pack and flash the application.
 
-GiocciPico の使い方は以上です。楽しんでください！
+You are now ready to use GiocciPico. Enjoy!

@@ -48,7 +48,7 @@ defmodule GiocciPico.MixProject do
       {:ex_doc, "~> 0.34", only: :dev, runtime: false, warn_if_outdated: true},
       {:exatomvm, github: "atomvm/exatomvm", only: :dev, runtime: false, override: true},
       {:pythonx, "~> 0.4.0"},
-      {:zenohex_pico, "== 0.1.0-alpha.3"}
+      {:zenohex_pico, "== 0.1.0-alpha.4"}
     ]
   end
 

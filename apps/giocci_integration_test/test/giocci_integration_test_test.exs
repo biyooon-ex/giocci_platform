@@ -50,8 +50,7 @@ defmodule GiocciIntegrationTestTest do
 
     {:ok, _} =
       start_supervised(
-        {GiocciPico.Supervisor,
-         zenohex_pico_config: config, client_name: @pico_client_name, key_prefix: ""}
+        {GiocciPico, zenohex_pico_config: config, client_name: @pico_client_name, key_prefix: ""}
       )
 
     on_exit(fn ->

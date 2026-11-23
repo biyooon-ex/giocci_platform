@@ -2,6 +2,13 @@ defmodule GiocciPico.MixProject do
   use Mix.Project
 
   def project do
+    port = fn ->
+      case :os.type() do
+        {:unix, :linux} -> "/dev/ttyACM0"
+        {:unix, :darwin} -> "/dev/cu.usbmodem2101"
+      end
+    end
+
     [
       app: :giocci_pico,
       version: version(),
@@ -21,7 +28,7 @@ defmodule GiocciPico.MixProject do
         test: ["test --no-start"],
         flash: [
           "atomvm.packbeam",
-          "atomvm.esp32.flash --port /dev/ttyACM0 --baud 921600"
+          "atomvm.esp32.flash --port #{port.()} --baud 921600"
         ]
       ],
       description: description(),

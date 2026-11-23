@@ -13,31 +13,27 @@ GiocciPico はクライアントの登録、モジュールの保存、関数の
 
 - `exec_func_async/4`（非同期実行）
 
-## 前提条件
+## Usage
 
-GiocciPico を使用するには、接続可能な Zenoh ルーター（zenohd）と、
-GiocciRelay および GiocciEngine が必要です。各コンポーネントの導入方法は
-[GiocciPlatform の README](https://github.com/biyooon-ex/giocci_platform/blob/main/README.md) を参照してください。
-
-また、GiocciPico が利用する ZenohexPico には、zenoh-pico を組み込んだ AtomVM が必要です。
+GiocciPico は ZenohexPico を利用するため zenoh-pico を組み込んだ AtomVM が必要です。
 以下の手順で、アプリケーションと対象デバイスに対応する AtomVM を用意します。
 
 1. AtomVM 用の Elixir プロジェクトを作成し、アプリケーションを実装する
 2. zenoh-pico を組み込んだ AtomVM をデバイスに書き込む
 3. アプリケーションをデバイスに書き込む
 
-## セットアップ
-
 ### AtomVM 用の Elixir プロジェクトの作成と実装
 
-TODO: GiocciPicoExample リポジトリを作り、そちらを参照させる
+GiocciPico の利用例を具体的に示すために我々は
+[GiocciPicoExample](https://github.com/biyooon-ex/giocci_pico_example) リポジトリを用意しています。
 
-[GiocciPicoExample](https://github.com/biyooon-ex/giocci_pico_example) リポジトリでは、
+GiocciPicoExampleリポジトリでは、
 Wi-Fi と zenohd への接続、GiocciPico の起動、クライアント登録、
 モジュールの保存、関数の実行を行っています。
-接続先やクライアント名などは利用環境に合わせて設定してください。
+プロジェクトの実装の参考になれば嬉しいです。
 
-注意：AtomVM で使用できる Elixir の機能には制限があります。たとえば、`String` モジュールはサポートされていません。アプリケーションの実装時はこれらの制限に注意してください。詳細は [AtomVM のリポジトリ](https://github.com/atomvm/AtomVM) を参照してください。
+注意：AtomVM で使用できる Elixir の機能には制限があります。その理由は AtomVM は BEAM と異なり小さなデバイスで動作できるように Atom な実装になっているためです。
+たとえば、`String` モジュールはサポートされていません。アプリケーションの実装時はこれらの制限に注意してください。詳細は [AtomVM のリポジトリ](https://github.com/atomvm/AtomVM) を参照してください。
 
 `apps/giocci_pico` 自体は `avm_esp32` をデフォルトターゲットに設定していますが、
 依存関係として利用する場合は、その設定は利用側のプロジェクトには引き継がれません。
@@ -53,7 +49,8 @@ export MIX_TARGET=avm_esp32
 作成したプロジェクトで依存関係を取得した後、`mix.lock` で GiocciPico が利用する ZenohexPico のバージョンを確認し、
 対応する [ZenohexPico のリリース](https://github.com/biyooon-ex/zenohex_pico/releases) から
 対象デバイス向けの ZIP ファイルをダウンロードしてください。
-対応デバイスはリリースによって異なるため、各リリースで確認してください。
+
+現在、ESP32-S3 向けの ZIP を公開しており、M5Stack CoreS3 で動作を確認しています。
 
 ZIP ファイルを展開し、展開先に含まれる README に従って AtomVM をデバイスに書き込んでください。
 展開先（※1）は、以降の手順でも使用します。

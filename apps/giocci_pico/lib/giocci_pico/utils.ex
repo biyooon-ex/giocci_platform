@@ -36,6 +36,7 @@ defmodule GiocciPico.Utils do
 
     cond do
       contains?(key, "/register/client/") -> "Registering client to relay '#{name}'"
+      contains?(key, "/unregister/client/") -> "Unregistering client from relay '#{name}'"
       contains?(key, "/save_module/client/") -> "Saving module via relay '#{name}'"
       contains?(key, "/inquiry_engine/client/") -> "Inquiring engine from relay '#{name}'"
       contains?(key, "/exec_func/client/") -> "Executing function on engine '#{name}'"
@@ -48,6 +49,7 @@ defmodule GiocciPico.Utils do
 
     cond do
       contains?(key, "/register/client/") -> "Relay '#{name}' may not be running"
+      contains?(key, "/unregister/client/") -> "Relay '#{name}' may not be running"
       contains?(key, "/save_module/client/") -> "Relay '#{name}' may not be running"
       contains?(key, "/inquiry_engine/client/") -> "Relay '#{name}' may not be running"
       contains?(key, "/exec_func/client/") -> "Engine '#{name}' may not be running"
@@ -76,6 +78,7 @@ defmodule GiocciPico.Utils do
     key =
       cond do
         contains?(key, "/register/client/") -> :client_send_timestamp_to_relay
+        contains?(key, "/unregister/client/") -> :client_send_timestamp_to_relay
         contains?(key, "/save_module/client/") -> :client_send_timestamp_to_relay
         contains?(key, "/inquiry_engine/client/") -> :client_send_timestamp_to_relay
         contains?(key, "/exec_func/client/") -> :client_send_timestamp_to_engine
@@ -92,6 +95,7 @@ defmodule GiocciPico.Utils do
         key =
           cond do
             contains?(key, "/register/client/") -> :client_recv_timestamp_from_relay
+            contains?(key, "/unregister/client/") -> :client_recv_timestamp_from_relay
             contains?(key, "/inquiry_engine/client/") -> :client_recv_timestamp_from_relay
             contains?(key, "/exec_func/client/") -> :client_recv_timestamp_from_engine
             true -> raise "Unexpected condition reached"

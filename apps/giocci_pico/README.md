@@ -9,7 +9,7 @@ uses [Zenohex](https://github.com/biyooon-ex/zenohex) and runs on UNIX,
 GiocciPico uses [ZenohexPico](https://github.com/biyooon-ex/zenohex_pico)
 and runs on AtomVM as a GiocciPlatform client.
 
-GiocciPico supports client registration, module saving, and synchronous function execution.
+GiocciPico supports client registration and unregistration, module saving, and synchronous function execution.
 However, it does not support the following Giocci function:
 
 - `exec_func_async/4` (asynchronous execution)

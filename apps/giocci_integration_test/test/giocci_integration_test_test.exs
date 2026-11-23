@@ -188,6 +188,14 @@ defmodule GiocciIntegrationTestTest do
                @relay_name,
                {GiocciIntegrationTest, :undefined_function, []}
              )
+
+    assert :ok == GiocciPico.unregister_client(@relay_name)
+
+    assert {:error, "relay_not_registered"} ==
+             GiocciPico.save_module(@relay_name, GiocciIntegrationTest)
+
+    assert {:error, "relay_not_registered"} ==
+             GiocciPico.exec_func(@relay_name, {GiocciIntegrationTest, :add, [1, 2]})
   end
 
   describe "happy path" do

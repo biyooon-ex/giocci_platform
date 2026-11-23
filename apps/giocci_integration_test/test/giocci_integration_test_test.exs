@@ -175,6 +175,14 @@ defmodule GiocciIntegrationTestTest do
     assert_receive {:giocci, 3},
                    @async_message_timeout,
                    "Expected async response with result 3"
+
+    assert :ok == Giocci.unregister_client(@relay_name)
+
+    assert {:error, "relay_not_registered"} ==
+             Giocci.save_module(@relay_name, GiocciIntegrationTest)
+
+    assert {:error, "relay_not_registered"} ==
+             Giocci.exec_func(@relay_name, {GiocciIntegrationTest, :add, [1, 2]})
   end
 
   defp assert_giocci_pico_normal_scenario_works do

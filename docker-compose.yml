@@ -10,6 +10,7 @@ services:
       - .:/app
       # Avoid sharing platform-specific NIF/build artifacts with the host.
       - /app/_build
+      - /app/deps/zenohex_pico/zenoh-pico/build
     ports:
       - "7447:7447"
       - "7446:7446/udp"

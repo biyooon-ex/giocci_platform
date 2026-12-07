@@ -20,13 +20,16 @@ defmodule GiocciPico.MixProject do
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       atomvm: [
-        start: GiocciPico.Sample.Test
+        start: GiocciPico.Sample.Application
       ],
       aliases: [
         # Without --no-start, running mix test from the umbrella root starts all
         # umbrella apps.
         test: ["test --no-start"],
         flash: [
+          # Force recompilation to pick up compile-time environment variable changes
+          # (e.g. WIFI_SSID, WIFI_PASSWORD, ZENOHD_CONNECT_ENDPOINTS).
+          "compile --force",
           "atomvm.packbeam",
           "atomvm.esp32.flash --port #{port.()} --baud 921600"
         ]

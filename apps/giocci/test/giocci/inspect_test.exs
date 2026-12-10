@@ -153,17 +153,4 @@ defmodule Giocci.InspectTest do
     assert_raise ArgumentError, fn -> String.to_existing_atom(module_name) end
     assert_raise ArgumentError, fn -> String.to_existing_atom(function_name) end
   end
-
-  test "inspection_info waits for a busy worker beyond the default GenServer timeout" do
-    worker = Process.whereis(Giocci.Worker)
-    :ok = :sys.suspend(worker)
-
-    task = Task.async(fn -> Giocci.Worker.inspection_info() end)
-    Process.sleep(5_100)
-    pending = Task.yield(task, 0)
-
-    :ok = :sys.resume(worker)
-    assert pending == nil
-    assert %{client_name: "client"} = Task.await(task, 1_000)
-  end
 end

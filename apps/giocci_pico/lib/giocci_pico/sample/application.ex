@@ -40,22 +40,11 @@ defmodule GiocciPico.Sample.Application do
                                    |> Enum.map(&String.trim/1)
                                    |> Enum.reject(&(&1 == ""))
 
-                                 case endpoints do
-                                   [endpoint] ->
-                                     Mix.Shell.IO.info(
-                                       "ZENOHD_CONNECT_ENDPOINTS is embedded in the .avm file"
-                                     )
+                                 Mix.Shell.IO.info(
+                                   "ZENOHD_CONNECT_ENDPOINTS is embedded in the .avm file"
+                                 )
 
-                                     [endpoint]
-
-                                   [_first, _second | _rest] ->
-                                     Mix.raise(
-                                       "ZENOHD_CONNECT_ENDPOINTS must contain exactly one endpoint"
-                                     )
-
-                                   [] ->
-                                     []
-                                 end
+                                 endpoints
                              end)
 
   @relay_name "giocci_relay"
@@ -94,9 +83,11 @@ defmodule GiocciPico.Sample.Application do
           IO.puts("ZENOHD_CONNECT_ENDPOINTS is not set (must be set at compile-time)")
           config
 
-        [endpoint] ->
-          {:ok, config} = ZenohexPico.Config.insert(config, :connect, endpoint)
-          config
+        endpoints ->
+          Enum.reduce(endpoints, config, fn endpoint, acc ->
+            {:ok, updated} = ZenohexPico.Config.insert(acc, :connect, endpoint)
+            updated
+          end)
       end
 
     # Start GiocciPico.Supervisor

@@ -46,5 +46,6 @@ jobs:
         shell: bash
         run: |
           ./bin/publish_giocci_to_hex.sh --yes
+          ./bin/publish_giocci_pico_to_hex.sh --yes
         env:
           HEX_API_KEY: ${{ secrets.HEX_API_KEY }}

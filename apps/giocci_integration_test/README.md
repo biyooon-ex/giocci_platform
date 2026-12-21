@@ -19,9 +19,10 @@ This command automatically detects your environment and runs all integration tes
 
 ## Test Coverage
 
-- Client registration with relay
-- Module saving and distribution
-- Function execution on remote engines
-- Asynchronous function execution
-- Error handling when components are unavailable
-- Client, relay, and engine inspection
+- Client registration and unregistration with relay
+- Module saving, distribution timing, and dynamically compiled modules
+- Engine registration, unregistration, restart, and selection policies
+- Synchronous and asynchronous function execution, including `measure_to`
+- `GiocciPico` client integration
+- Zenoh connection configuration (`ZENOHD_CONNECT_ENDPOINTS` and `zenoh_config_file_path`)
+- Client, relay, and engine inspection (`mix test --only inspect`)
